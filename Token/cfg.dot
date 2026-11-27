@@ -1,0 +1,79 @@
+digraph G {
+	graph [bb="0,0,285.79,350",
+		compound=true,
+		page=100,
+		rankdir=LR,
+		ratio=auto
+	];
+	node [label="\N",
+		shape=plaintext
+	];
+	subgraph clusterToken {
+		graph [bb="8,8,187.79,191",
+			bgcolor=lightgray,
+			color=lightgray,
+			label=Token,
+			lheight=0.21,
+			lp="97.893,179.5",
+			lwidth=0.60,
+			style=filled
+		];
+		"Token.<Constructor>"	[color=green,
+			height=0.5,
+			label="<Constructor>",
+			pos="97.893,142",
+			shape="",
+			width=2.2748];
+		"Token.transfer"	[color=blue,
+			height=0.5,
+			label=transfer,
+			pos="97.893,88",
+			shape="",
+			width=1.336];
+		"Token.balanceOf"	[color=blue,
+			height=0.5,
+			label=balanceOf,
+			pos="97.893,34",
+			shape="",
+			width=1.5887];
+	}
+	subgraph cluster_01 {
+		graph [bb="9.3927,199,277.79,342",
+			label=Legend,
+			lheight=0.21,
+			lp="143.59,330.5",
+			lwidth=0.74
+		];
+		key	[height=1.4306,
+			label=<<table border="0" cellpadding="2" cellspacing="0" cellborder="0">
+  <tr><td align="right" port="i1">Internal Call</td></tr>
+  <tr><td align="right" port="i2">External Call</td></tr>
+  <tr><td align="right" port="i2">Custom Error Call</td></tr>
+  <tr><td align="right" port="i3">Defined Contract</td></tr>
+  <tr><td align="right" port="i4">Undefined Contract</td></tr>
+  </table>>,
+			pos="97.893,259",
+			width=2.2361];
+		key2	[height=1.1806,
+			label=<<table border="0" cellpadding="2" cellspacing="0" cellborder="0">
+  <tr><td port="i1">&nbsp;&nbsp;&nbsp;</td></tr>
+  <tr><td port="i2">&nbsp;&nbsp;&nbsp;</td></tr>
+  <tr><td port="i3" bgcolor="lightgray">&nbsp;&nbsp;&nbsp;</td></tr>
+  <tr><td port="i4">
+    <table border="1" cellborder="0" cellspacing="0" cellpadding="7" color="lightgray">
+      <tr>
+       <td></td>
+      </tr>
+     </table>
+  </td></tr>
+  </table>>,
+			pos="242.79,268",
+			width=0.75];
+		key:i1:e -> key2:i1:w	[color=green,
+			pos="e,231.79,297 171.89,297 194.77,297 202.9,297 221.63,297"];
+		key:i2:e -> key2:i2:w	[color=orange,
+			pos="e,231.79,278 171.89,278 194.98,270.2 203.05,269.16 222.14,274.89"];
+		key:i2:e -> key2:i2:w	[color=red,
+			pos="e,231.79,278 171.89,278 194.98,285.8 203.05,286.84 222.14,281.11"];
+	}
+}

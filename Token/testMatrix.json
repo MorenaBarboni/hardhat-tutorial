@@ -1,0 +1,82 @@
+{
+ "contracts/Token.sol": {
+  "33": [
+   {
+    "title": "Should mint exactly 1,000,000 tokens on deployment",
+    "file": "test/Token.js"
+   },
+   {
+    "title": "Should assign the total supply of tokens to the owner",
+    "file": "test/Token.js"
+   },
+   {
+    "title": "Should transfer tokens between accounts",
+    "file": "test/Token.js"
+   },
+   {
+    "title": "Should fail if sender doesn't have enough tokens",
+    "file": "test/Token.js"
+   }
+  ],
+  "34": [
+   {
+    "title": "Should mint exactly 1,000,000 tokens on deployment",
+    "file": "test/Token.js"
+   },
+   {
+    "title": "Should assign the total supply of tokens to the owner",
+    "file": "test/Token.js"
+   },
+   {
+    "title": "Should transfer tokens between accounts",
+    "file": "test/Token.js"
+   },
+   {
+    "title": "Should fail if sender doesn't have enough tokens",
+    "file": "test/Token.js"
+   }
+  ],
+  "47": [
+   {
+    "title": "Should transfer tokens between accounts",
+    "file": "test/Token.js"
+   },
+   {
+    "title": "Should fail if sender doesn't have enough tokens",
+    "file": "test/Token.js"
+   }
+  ],
+  "50": [
+   {
+    "title": "Should transfer tokens between accounts",
+    "file": "test/Token.js"
+   }
+  ],
+  "51": [
+   {
+    "title": "Should transfer tokens between accounts",
+    "file": "test/Token.js"
+   }
+  ],
+  "54": [
+   {
+    "title": "Should transfer tokens between accounts",
+    "file": "test/Token.js"
+   }
+  ],
+  "64": [
+   {
+    "title": "Should assign the total supply of tokens to the owner",
+    "file": "test/Token.js"
+   },
+   {
+    "title": "Should transfer tokens between accounts",
+    "file": "test/Token.js"
+   },
+   {
+    "title": "Should fail if sender doesn't have enough tokens",
+    "file": "test/Token.js"
+   }
+  ]
+ }
+}
