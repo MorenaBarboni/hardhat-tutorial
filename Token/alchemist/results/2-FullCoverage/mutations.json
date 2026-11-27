@@ -1,0 +1,984 @@
+{
+  "Token.sol": [
+    {
+      "file": "/home/morena/GitHub/hardhat-tutorial/Token/contracts/Token.sol",
+      "functionName": "transfer",
+      "start": 1718,
+      "end": 1722,
+      "startLine": 50,
+      "endLine": 50,
+      "original": " -= ",
+      "replace": " = ",
+      "operator": "AOR",
+      "status": "killed",
+      "testingTime": 1462,
+      "id": "mf9011a44",
+      "diff": "---|         balances[msg.sender] -= amount;\n+++|         balances[msg.sender] = amount;\n",
+      "context": {
+        "solidity": {
+          "code": "// contracts/Token.sol:43 (Token)\nfunction transfer(address to, uint256 amount) external { require(balances[msg.sender] >= amount, \"Not enough tokens\"); balances[msg.sender] -= amount; balances[to] += amount; emit Transfer(msg.sender, to, amount); }"
+        },
+        "testing": {
+          "projectDependencies": "hardhat@2.28.2, ethers@6.16.0, chai@4.3.10, @nomicfoundation/hardhat-ethers@3.1.3, @nomicfoundation/hardhat-chai-matchers@2.1.2, @nomicfoundation/hardhat-network-helpers@1.1.2",
+          "exampleTest": {
+            "file": "test/Token.js",
+            "text": "const { expect } = require(\"chai\");\n\ndescribe(\"Token contract\", function () {\n  let owner, addr1, addr2;\n  let hardhatToken;\n\n  /**\n   * Helper function to deploy the Token contract\n   * and set up test signers.\n   */\n  async function deployToken() {\n    [owner, addr1, addr2] = await ethers.getSigners();\n    hardhatToken = await ethers.deployContract(\"Token\");\n    await hardhatToken.waitForDeployment();\n  }\n\n  // ====================\n  // Deployment Tests\n  // ====================\n  \n\n  // ====================\n  // Transaction Tests\n  // ====================\n  describe(\"Transactions\", function () {\n    /**\n     * Test token transfer from owner to another account,\n     * followed by a transfer between non-owner accounts.\n     */\n    it(\"Should transfer tokens between accounts\", async function () {\n      await deployToken();\n\n      // Owner transfers 30 tokens to addr1\n      await expect(\n        hardhatToken.transfer(addr1.address, 30)\n      ).to.changeTokenBalances(hardhatToken, [owner, addr1], [-30, 30]);\n\n      // addr1 transfers 30 tokens to addr2\n      await expect(\n        hardhatToken.connect(addr1).transfer(addr2.address, 30)\n      ).to.changeTokenBalances(hardhatToken, [addr1, addr2], [-30, 30]);\n    });\n\n    /**\n     * Test that transfers fail if the sender does not have\n     * a sufficient token balance.\n     */\n    \n  });\n});"
+          }
+        }
+      },
+      "alchemist": {
+        "targeted": false,
+        "selectionReason": "filtered-out",
+        "state": "not-selected",
+        "startedAt": null,
+        "completedAt": null,
+        "hypothesesAttempted": 0,
+        "repairsAttempted": 0,
+        "testsGenerated": 0,
+        "validTestGenerated": false,
+        "killedByGeneratedTest": false,
+        "finalOutcome": null,
+        "killerTest": null,
+        "error": null,
+        "attempts": [],
+        "events": []
+      }
+    },
+    {
+      "file": "/home/morena/GitHub/hardhat-tutorial/Token/contracts/Token.sol",
+      "functionName": "transfer",
+      "start": 1750,
+      "end": 1754,
+      "startLine": 51,
+      "endLine": 51,
+      "original": " += ",
+      "replace": " = ",
+      "operator": "AOR",
+      "status": "live",
+      "testingTime": 1529,
+      "id": "m970dd13e",
+      "diff": "---|         balances[to] += amount;\n+++|         balances[to] = amount;\n",
+      "context": {
+        "solidity": {
+          "code": "// contracts/Token.sol:43 (Token)\nfunction transfer(address to, uint256 amount) external { require(balances[msg.sender] >= amount, \"Not enough tokens\"); balances[msg.sender] -= amount; balances[to] += amount; emit Transfer(msg.sender, to, amount); }"
+        },
+        "testing": {
+          "projectDependencies": "hardhat@2.28.2, ethers@6.16.0, chai@4.3.10, @nomicfoundation/hardhat-ethers@3.1.3, @nomicfoundation/hardhat-chai-matchers@2.1.2, @nomicfoundation/hardhat-network-helpers@1.1.2",
+          "exampleTest": {
+            "file": "test/Token.js",
+            "text": "const { expect } = require(\"chai\");\n\ndescribe(\"Token contract\", function () {\n  let owner, addr1, addr2;\n  let hardhatToken;\n\n  /**\n   * Helper function to deploy the Token contract\n   * and set up test signers.\n   */\n  async function deployToken() {\n    [owner, addr1, addr2] = await ethers.getSigners();\n    hardhatToken = await ethers.deployContract(\"Token\");\n    await hardhatToken.waitForDeployment();\n  }\n\n  // ====================\n  // Deployment Tests\n  // ====================\n  \n\n  // ====================\n  // Transaction Tests\n  // ====================\n  describe(\"Transactions\", function () {\n    /**\n     * Test token transfer from owner to another account,\n     * followed by a transfer between non-owner accounts.\n     */\n    it(\"Should transfer tokens between accounts\", async function () {\n      await deployToken();\n\n      // Owner transfers 30 tokens to addr1\n      await expect(\n        hardhatToken.transfer(addr1.address, 30)\n      ).to.changeTokenBalances(hardhatToken, [owner, addr1], [-30, 30]);\n\n      // addr1 transfers 30 tokens to addr2\n      await expect(\n        hardhatToken.connect(addr1).transfer(addr2.address, 30)\n      ).to.changeTokenBalances(hardhatToken, [addr1, addr2], [-30, 30]);\n    });\n\n    /**\n     * Test that transfers fail if the sender does not have\n     * a sufficient token balance.\n     */\n    \n  });\n});"
+          }
+        }
+      },
+      "alchemist": {
+        "targeted": true,
+        "selectionReason": "selected",
+        "state": "completed",
+        "startedAt": "2026-11-27T15:05:06.394Z",
+        "completedAt": "2026-11-27T15:05:18.827Z",
+        "hypothesesAttempted": 1,
+        "repairsAttempted": 0,
+        "testsGenerated": 1,
+        "validTestGenerated": true,
+        "killedByGeneratedTest": true,
+        "finalOutcome": "killed",
+        "killerTest": "alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/killer_tests/alchemist_Token_m970dd13e_attempt-1.js",
+        "error": null,
+        "attempts": [
+          {
+            "number": 1,
+            "hypothesis": "1) **Hypothesis:** If a recipient already has tokens, `transfer` preserves them in the original by adding the transferred amount, but the mutant overwrites the recipient’s balance with that amount.\n\n2) **Test plan:**\n- **Preconditions:** Use a funded account `A` with at least 17 tokens and a distinct account `B`. No time-dependent setup is required.\n- **Actions:** From `A`, call `transfer(B, 10)`. Then, still from `A`, call `transfer(B, 7)`.\n- **Original outcome:** `B`’s balance is 17 after the two transfers.\n- **Mutant outcome:** `B`’s balance is 7, because the second transfer overwrites the balance established by the first.\n- **Distinguishing assertion:** Assert that `B`’s balance is 17 after both calls. This passes on the original and fails on the mutant.",
+            "latestCode": "const { expect } = require(\"chai\");\n\ndescribe(\"Token contract\", function () {\n  it(\"adds transfers to the recipient's existing balance\", async function () {\n    const [owner, recipient] = await ethers.getSigners();\n    const token = await ethers.deployContract(\"Token\");\n    await token.waitForDeployment();\n\n    await token.transfer(recipient.address, 10);\n\n    await expect(token.transfer(recipient.address, 7))\n      .to.changeTokenBalances(token, [owner, recipient], [-7, 7]);\n  });\n});\n",
+            "pretests": [
+              {
+                "repair": 0,
+                "valid": true,
+                "diagnostics": "\n\n\n\n  Token contract\n    ✔ adds transfers to the recipient's existing balance (340ms)\n\n\n  1 passing (341ms)\n\n\nWARNING: You are currently using Node.js v18.18.0, which is not supported by Hardhat. This can lead to unexpected behavior. See https://v2.hardhat.org/nodejs-versions\n",
+                "testFile": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/generated_tests/alchemist_Token_m970dd13e_attempt-1_fix-0.js"
+              }
+            ],
+            "formatErrors": [],
+            "outcome": "killed",
+            "validation": {
+              "status": "killed",
+              "testing": {
+                "status": 1,
+                "signal": null,
+                "output": [
+                  null,
+                  "\n\n\n\n  Token contract\n    1) adds transfers to the recipient's existing balance\n\n\n  0 passing (321ms)\n  1 failing\n\n  1) Token contract\n       adds transfers to the recipient's existing balance:\n     AssertionError: Expected the balances of MHT tokens for 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266,0x70997970C51812dc3A010C7d01b50e0d17dc79C8 to change by -7,7, respectively, but they changed by -7,-3\n      at Context.<anonymous> (test/alchemist_Token_m970dd13e_attempt-1.js:11:5)\n\n\n\n",
+                  "WARNING: You are currently using Node.js v18.18.0, which is not supported by Hardhat. This can lead to unexpected behavior. See https://v2.hardhat.org/nodejs-versions\n"
+                ],
+                "pid": 37847,
+                "stdout": "\n\n\n\n  Token contract\n    1) adds transfers to the recipient's existing balance\n\n\n  0 passing (321ms)\n  1 failing\n\n  1) Token contract\n       adds transfers to the recipient's existing balance:\n     AssertionError: Expected the balances of MHT tokens for 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266,0x70997970C51812dc3A010C7d01b50e0d17dc79C8 to change by -7,7, respectively, but they changed by -7,-3\n      at Context.<anonymous> (test/alchemist_Token_m970dd13e_attempt-1.js:11:5)\n\n\n\n",
+                "stderr": "WARNING: You are currently using Node.js v18.18.0, which is not supported by Hardhat. This can lead to unexpected behavior. See https://v2.hardhat.org/nodejs-versions\n"
+              }
+            }
+          }
+        ],
+        "events": [
+          {
+            "Mutant_id": "m970dd13e",
+            "Phase": "Generate-Hypothesis",
+            "Attempt": 1,
+            "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/interactions/m970dd13e-Generate-Hypothesis-1-a70f08.json",
+            "Time": 5.683,
+            "Result": true,
+            "Model": "gpt-6-luna",
+            "Usage": {
+              "input_tokens": 357,
+              "output_tokens": 412,
+              "total_tokens": 769,
+              "cached_input_tokens": 0,
+              "reasoning_tokens": 210
+            },
+            "Estimated_cost_USD": 0.0002417,
+            "Pricing": {
+              "currency": "USD",
+              "per_million_tokens": {
+                "input": 0.1,
+                "cached_input": 0.01,
+                "output": 0.5
+              },
+              "as_of": "2026-11-05",
+              "tier": "standard"
+            }
+          },
+          {
+            "Mutant_id": "m970dd13e",
+            "Phase": "Generate-Test",
+            "Attempt": 1,
+            "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/interactions/m970dd13e-Generate-Test-1-a0e3a1.json",
+            "Time": 4.386,
+            "Result": true,
+            "Model": "gpt-6-luna",
+            "Usage": {
+              "input_tokens": 1249,
+              "output_tokens": 481,
+              "total_tokens": 1730,
+              "cached_input_tokens": 0,
+              "reasoning_tokens": 358
+            },
+            "Estimated_cost_USD": 0.0003654,
+            "Pricing": {
+              "currency": "USD",
+              "per_million_tokens": {
+                "input": 0.1,
+                "cached_input": 0.01,
+                "output": 0.5
+              },
+              "as_of": "2026-11-05",
+              "tier": "standard"
+            }
+          },
+          {
+            "Mutant_id": "m970dd13e",
+            "Phase": "Pretest",
+            "Attempt": 1,
+            "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/generated_tests/alchemist_Token_m970dd13e_attempt-1_fix-0.js",
+            "Time": 0.903,
+            "Result": true
+          },
+          {
+            "Mutant_id": "m970dd13e",
+            "Phase": "Mutation-Test",
+            "Attempt": 1,
+            "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/test/alchemist_Token_m970dd13e_attempt-1.js",
+            "Time": 1.448,
+            "Result": "killed"
+          }
+        ]
+      }
+    },
+    {
+      "file": "/home/morena/GitHub/hardhat-tutorial/Token/contracts/Token.sol",
+      "functionName": "transfer",
+      "start": 1623,
+      "end": 1627,
+      "startLine": 47,
+      "endLine": 47,
+      "original": " >= ",
+      "replace": "  > ",
+      "operator": "BOR",
+      "status": "killed",
+      "testingTime": 1490,
+      "id": "mb6fdf492",
+      "diff": "---|         require(balances[msg.sender] >= amount, \"Not enough tokens\");\n+++|         require(balances[msg.sender]  > amount, \"Not enough tokens\");\n",
+      "context": {
+        "solidity": {
+          "code": "// contracts/Token.sol:43 (Token)\nfunction transfer(address to, uint256 amount) external { require(balances[msg.sender] >= amount, \"Not enough tokens\"); balances[msg.sender] -= amount; balances[to] += amount; emit Transfer(msg.sender, to, amount); }"
+        },
+        "testing": {
+          "projectDependencies": "hardhat@2.28.2, ethers@6.16.0, chai@4.3.10, @nomicfoundation/hardhat-ethers@3.1.3, @nomicfoundation/hardhat-chai-matchers@2.1.2, @nomicfoundation/hardhat-network-helpers@1.1.2",
+          "exampleTest": {
+            "file": "test/Token.js",
+            "text": "const { expect } = require(\"chai\");\n\ndescribe(\"Token contract\", function () {\n  let owner, addr1, addr2;\n  let hardhatToken;\n\n  /**\n   * Helper function to deploy the Token contract\n   * and set up test signers.\n   */\n  async function deployToken() {\n    [owner, addr1, addr2] = await ethers.getSigners();\n    hardhatToken = await ethers.deployContract(\"Token\");\n    await hardhatToken.waitForDeployment();\n  }\n\n  // ====================\n  // Deployment Tests\n  // ====================\n  \n\n  // ====================\n  // Transaction Tests\n  // ====================\n  describe(\"Transactions\", function () {\n    /**\n     * Test token transfer from owner to another account,\n     * followed by a transfer between non-owner accounts.\n     */\n    \n\n    /**\n     * Test that transfers fail if the sender does not have\n     * a sufficient token balance.\n     */\n    it(\"Should fail if sender doesn't have enough tokens\", async function () {\n      await deployToken();\n\n      const initialOwnerBalance = await hardhatToken.balanceOf(owner.address);\n\n      // Attempt to transfer from addr1, which has 0 tokens\n      await expect(\n        hardhatToken.connect(addr1).transfer(owner.address, 1)\n      ).to.be.revertedWith(\"Not enough tokens\");\n\n      // Ensure owner's balance hasn't changed\n      expect(await hardhatToken.balanceOf(owner.address)).to.equal(\n        initialOwnerBalance\n      );\n    });\n  });\n});"
+          }
+        }
+      },
+      "alchemist": {
+        "targeted": false,
+        "selectionReason": "filtered-out",
+        "state": "not-selected",
+        "startedAt": null,
+        "completedAt": null,
+        "hypothesesAttempted": 0,
+        "repairsAttempted": 0,
+        "testsGenerated": 0,
+        "validTestGenerated": false,
+        "killedByGeneratedTest": false,
+        "finalOutcome": null,
+        "killerTest": null,
+        "error": null,
+        "attempts": [],
+        "events": []
+      }
+    },
+    {
+      "file": "/home/morena/GitHub/hardhat-tutorial/Token/contracts/Token.sol",
+      "functionName": "transfer",
+      "start": 1623,
+      "end": 1627,
+      "startLine": 47,
+      "endLine": 47,
+      "original": " >= ",
+      "replace": " <= ",
+      "operator": "BOR",
+      "status": "killed",
+      "testingTime": 1478,
+      "id": "m4a45144f",
+      "diff": "---|         require(balances[msg.sender] >= amount, \"Not enough tokens\");\n+++|         require(balances[msg.sender] <= amount, \"Not enough tokens\");\n",
+      "context": {
+        "solidity": {
+          "code": "// contracts/Token.sol:43 (Token)\nfunction transfer(address to, uint256 amount) external { require(balances[msg.sender] >= amount, \"Not enough tokens\"); balances[msg.sender] -= amount; balances[to] += amount; emit Transfer(msg.sender, to, amount); }"
+        },
+        "testing": {
+          "projectDependencies": "hardhat@2.28.2, ethers@6.16.0, chai@4.3.10, @nomicfoundation/hardhat-ethers@3.1.3, @nomicfoundation/hardhat-chai-matchers@2.1.2, @nomicfoundation/hardhat-network-helpers@1.1.2",
+          "exampleTest": {
+            "file": "test/Token.js",
+            "text": "const { expect } = require(\"chai\");\n\ndescribe(\"Token contract\", function () {\n  let owner, addr1, addr2;\n  let hardhatToken;\n\n  /**\n   * Helper function to deploy the Token contract\n   * and set up test signers.\n   */\n  async function deployToken() {\n    [owner, addr1, addr2] = await ethers.getSigners();\n    hardhatToken = await ethers.deployContract(\"Token\");\n    await hardhatToken.waitForDeployment();\n  }\n\n  // ====================\n  // Deployment Tests\n  // ====================\n  \n\n  // ====================\n  // Transaction Tests\n  // ====================\n  describe(\"Transactions\", function () {\n    /**\n     * Test token transfer from owner to another account,\n     * followed by a transfer between non-owner accounts.\n     */\n    \n\n    /**\n     * Test that transfers fail if the sender does not have\n     * a sufficient token balance.\n     */\n    it(\"Should fail if sender doesn't have enough tokens\", async function () {\n      await deployToken();\n\n      const initialOwnerBalance = await hardhatToken.balanceOf(owner.address);\n\n      // Attempt to transfer from addr1, which has 0 tokens\n      await expect(\n        hardhatToken.connect(addr1).transfer(owner.address, 1)\n      ).to.be.revertedWith(\"Not enough tokens\");\n\n      // Ensure owner's balance hasn't changed\n      expect(await hardhatToken.balanceOf(owner.address)).to.equal(\n        initialOwnerBalance\n      );\n    });\n  });\n});"
+          }
+        }
+      },
+      "alchemist": {
+        "targeted": false,
+        "selectionReason": "filtered-out",
+        "state": "not-selected",
+        "startedAt": null,
+        "completedAt": null,
+        "hypothesesAttempted": 0,
+        "repairsAttempted": 0,
+        "testsGenerated": 0,
+        "validTestGenerated": false,
+        "killedByGeneratedTest": false,
+        "finalOutcome": null,
+        "killerTest": null,
+        "error": null,
+        "attempts": [],
+        "events": []
+      }
+    },
+    {
+      "file": "/home/morena/GitHub/hardhat-tutorial/Token/contracts/Token.sol",
+      "functionName": "transfer",
+      "start": 1623,
+      "end": 1627,
+      "startLine": 47,
+      "endLine": 47,
+      "original": " >= ",
+      "replace": " == ",
+      "operator": "BOR",
+      "status": "killed",
+      "testingTime": 1503,
+      "id": "meef1aeb9",
+      "diff": "---|         require(balances[msg.sender] >= amount, \"Not enough tokens\");\n+++|         require(balances[msg.sender] == amount, \"Not enough tokens\");\n",
+      "context": {
+        "solidity": {
+          "code": "// contracts/Token.sol:43 (Token)\nfunction transfer(address to, uint256 amount) external { require(balances[msg.sender] >= amount, \"Not enough tokens\"); balances[msg.sender] -= amount; balances[to] += amount; emit Transfer(msg.sender, to, amount); }"
+        },
+        "testing": {
+          "projectDependencies": "hardhat@2.28.2, ethers@6.16.0, chai@4.3.10, @nomicfoundation/hardhat-ethers@3.1.3, @nomicfoundation/hardhat-chai-matchers@2.1.2, @nomicfoundation/hardhat-network-helpers@1.1.2",
+          "exampleTest": {
+            "file": "test/Token.js",
+            "text": "const { expect } = require(\"chai\");\n\ndescribe(\"Token contract\", function () {\n  let owner, addr1, addr2;\n  let hardhatToken;\n\n  /**\n   * Helper function to deploy the Token contract\n   * and set up test signers.\n   */\n  async function deployToken() {\n    [owner, addr1, addr2] = await ethers.getSigners();\n    hardhatToken = await ethers.deployContract(\"Token\");\n    await hardhatToken.waitForDeployment();\n  }\n\n  // ====================\n  // Deployment Tests\n  // ====================\n  \n\n  // ====================\n  // Transaction Tests\n  // ====================\n  describe(\"Transactions\", function () {\n    /**\n     * Test token transfer from owner to another account,\n     * followed by a transfer between non-owner accounts.\n     */\n    \n\n    /**\n     * Test that transfers fail if the sender does not have\n     * a sufficient token balance.\n     */\n    it(\"Should fail if sender doesn't have enough tokens\", async function () {\n      await deployToken();\n\n      const initialOwnerBalance = await hardhatToken.balanceOf(owner.address);\n\n      // Attempt to transfer from addr1, which has 0 tokens\n      await expect(\n        hardhatToken.connect(addr1).transfer(owner.address, 1)\n      ).to.be.revertedWith(\"Not enough tokens\");\n\n      // Ensure owner's balance hasn't changed\n      expect(await hardhatToken.balanceOf(owner.address)).to.equal(\n        initialOwnerBalance\n      );\n    });\n  });\n});"
+          }
+        }
+      },
+      "alchemist": {
+        "targeted": false,
+        "selectionReason": "filtered-out",
+        "state": "not-selected",
+        "startedAt": null,
+        "completedAt": null,
+        "hypothesesAttempted": 0,
+        "repairsAttempted": 0,
+        "testsGenerated": 0,
+        "validTestGenerated": false,
+        "killedByGeneratedTest": false,
+        "finalOutcome": null,
+        "killerTest": null,
+        "error": null,
+        "attempts": [],
+        "events": []
+      }
+    },
+    {
+      "file": "/home/morena/GitHub/hardhat-tutorial/Token/contracts/Token.sol",
+      "functionName": "constructor",
+      "start": 971,
+      "end": 1194,
+      "startLine": 30,
+      "endLine": 35,
+      "original": "constructor() {\n        // The totalSupply is assigned to the transaction sender, which is the\n        // account that is deploying the contract.\n        balances[msg.sender] = totalSupply;\n        owner = msg.sender;\n    }",
+      "replace": "",
+      "operator": "CCD",
+      "status": "killed",
+      "testingTime": 1483,
+      "id": "m72404d1e",
+      "diff": "---| constructor() {         // The ...      owner = msg.sender;     }\n+++| \n",
+      "context": {
+        "solidity": {
+          "code": "// contracts/Token.sol:30 (Token)\nconstructor() { balances[msg.sender] = totalSupply; owner = msg.sender; }"
+        },
+        "testing": {
+          "projectDependencies": "hardhat@2.28.2, ethers@6.16.0, chai@4.3.10, @nomicfoundation/hardhat-ethers@3.1.3, @nomicfoundation/hardhat-chai-matchers@2.1.2, @nomicfoundation/hardhat-network-helpers@1.1.2",
+          "exampleTest": {
+            "file": "test/Token.js",
+            "text": "const { expect } = require(\"chai\");\n\ndescribe(\"Token contract\", function () {\n  let owner, addr1, addr2;\n  let hardhatToken;\n\n  /**\n   * Helper function to deploy the Token contract\n   * and set up test signers.\n   */\n  async function deployToken() {\n    [owner, addr1, addr2] = await ethers.getSigners();\n    hardhatToken = await ethers.deployContract(\"Token\");\n    await hardhatToken.waitForDeployment();\n  }\n\n  // ====================\n  // Deployment Tests\n  // ====================\n  describe(\"Deployment\", function () {\n\n    /**\n     * Test to ensure that the total supply of tokens is 1_000_000\n     */\n    \n\n    /**\n     * Test to ensure that the total supply of tokens\n     * is assigned to the owner's balance after deployment.\n     */\n    it(\"Should assign the total supply of tokens to the owner\", async function () {\n      await deployToken();\n      const ownerAddress = owner.address;\n      const ownerBalance = await hardhatToken.balanceOf(ownerAddress); //owner balance\n      const totalSupply = await hardhatToken.totalSupply(); // actual supply\n      expect(ownerBalance).to.equal(totalSupply);\n    });\n  });\n\n  // ====================\n  // Transaction Tests\n  // ====================\n  \n});"
+          }
+        }
+      },
+      "alchemist": {
+        "targeted": false,
+        "selectionReason": "filtered-out",
+        "state": "not-selected",
+        "startedAt": null,
+        "completedAt": null,
+        "hypothesesAttempted": 0,
+        "repairsAttempted": 0,
+        "testsGenerated": 0,
+        "validTestGenerated": false,
+        "killedByGeneratedTest": false,
+        "finalOutcome": null,
+        "killerTest": null,
+        "error": null,
+        "attempts": [],
+        "events": []
+      }
+    },
+    {
+      "file": "/home/morena/GitHub/hardhat-tutorial/Token/contracts/Token.sol",
+      "functionName": "transfer",
+      "start": 1829,
+      "end": 1867,
+      "startLine": 54,
+      "endLine": 54,
+      "original": "emit Transfer(msg.sender, to, amount);",
+      "replace": "/* emit Transfer(msg.sender, to, amount); */",
+      "operator": "EED",
+      "status": "live",
+      "testingTime": 1563,
+      "id": "mf5a194b3",
+      "diff": "---|         emit Transfer(msg.sender, to, amount);\n+++|         /* emit Transfer(msg.sender, to, amount); */\n",
+      "context": {
+        "solidity": {
+          "code": "// contracts/Token.sol:43 (Token)\nfunction transfer(address to, uint256 amount) external { require(balances[msg.sender] >= amount, \"Not enough tokens\"); balances[msg.sender] -= amount; balances[to] += amount; emit Transfer(msg.sender, to, amount); }"
+        },
+        "testing": {
+          "projectDependencies": "hardhat@2.28.2, ethers@6.16.0, chai@4.3.10, @nomicfoundation/hardhat-ethers@3.1.3, @nomicfoundation/hardhat-chai-matchers@2.1.2, @nomicfoundation/hardhat-network-helpers@1.1.2",
+          "exampleTest": {
+            "file": "test/Token.js",
+            "text": "const { expect } = require(\"chai\");\n\ndescribe(\"Token contract\", function () {\n  let owner, addr1, addr2;\n  let hardhatToken;\n\n  /**\n   * Helper function to deploy the Token contract\n   * and set up test signers.\n   */\n  async function deployToken() {\n    [owner, addr1, addr2] = await ethers.getSigners();\n    hardhatToken = await ethers.deployContract(\"Token\");\n    await hardhatToken.waitForDeployment();\n  }\n\n  // ====================\n  // Deployment Tests\n  // ====================\n  \n\n  // ====================\n  // Transaction Tests\n  // ====================\n  describe(\"Transactions\", function () {\n    /**\n     * Test token transfer from owner to another account,\n     * followed by a transfer between non-owner accounts.\n     */\n    it(\"Should transfer tokens between accounts\", async function () {\n      await deployToken();\n\n      // Owner transfers 30 tokens to addr1\n      await expect(\n        hardhatToken.transfer(addr1.address, 30)\n      ).to.changeTokenBalances(hardhatToken, [owner, addr1], [-30, 30]);\n\n      // addr1 transfers 30 tokens to addr2\n      await expect(\n        hardhatToken.connect(addr1).transfer(addr2.address, 30)\n      ).to.changeTokenBalances(hardhatToken, [addr1, addr2], [-30, 30]);\n    });\n\n    /**\n     * Test that transfers fail if the sender does not have\n     * a sufficient token balance.\n     */\n    \n  });\n});"
+          }
+        }
+      },
+      "alchemist": {
+        "targeted": true,
+        "selectionReason": "selected",
+        "state": "completed",
+        "startedAt": "2026-11-27T15:05:18.829Z",
+        "completedAt": "2026-11-27T15:05:27.568Z",
+        "hypothesesAttempted": 1,
+        "repairsAttempted": 0,
+        "testsGenerated": 1,
+        "validTestGenerated": true,
+        "killedByGeneratedTest": true,
+        "finalOutcome": "killed",
+        "killerTest": "alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/killer_tests/alchemist_Token_mf5a194b3_attempt-1.js",
+        "error": null,
+        "attempts": [
+          {
+            "number": 1,
+            "hypothesis": "1) **Hypothesis:** When a caller with sufficient balance transfers a positive amount, the original emits a `Transfer` event, while mutant `mf5a194b3` performs the balance update without emitting that event.\n\n2) **Test plan:**\n- **Preconditions:** Deploy `Token` and arrange for account `Alice` to hold at least 10 tokens. Use a fresh recipient, `Bob`, with no prior balance.\n- **Actions:** Have `Alice` call `transfer(Bob, 10)`. Capture the transaction receipt.\n- **Original outcome:** The transfer succeeds, balances update, and the receipt contains `Transfer(Alice, Bob, 10)`.\n- **Mutant outcome:** The transfer succeeds and balances update, but the receipt contains no `Transfer` event because the emit statement is commented out.\n- **Distinguishing assertion:** Assert the receipt contains a `Transfer` log with indexed `from == Alice`, indexed `to == Bob`, and `value == 10`. This passes on the original and fails on the mutant.",
+            "latestCode": "const { expect } = require(\"chai\");\n\ndescribe(\"Token transfer events\", function () {\n  it(\"emits Transfer with the sender, recipient, and amount\", async function () {\n    const [owner, addr1] = await ethers.getSigners();\n    const token = await ethers.deployContract(\"Token\");\n    await token.waitForDeployment();\n\n    await expect(token.transfer(addr1.address, 10))\n      .to.emit(token, \"Transfer\")\n      .withArgs(owner.address, addr1.address, 10);\n  });\n});\n",
+            "pretests": [
+              {
+                "repair": 0,
+                "valid": true,
+                "diagnostics": "\n\nCompiled 1 Solidity file successfully (evm target: paris).\n\n\n  Token transfer events\n    ✔ emits Transfer with the sender, recipient, and amount (320ms)\n\n\n  1 passing (321ms)\n\n\nWARNING: You are currently using Node.js v18.18.0, which is not supported by Hardhat. This can lead to unexpected behavior. See https://v2.hardhat.org/nodejs-versions\n",
+                "testFile": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/generated_tests/alchemist_Token_mf5a194b3_attempt-1_fix-0.js"
+              }
+            ],
+            "formatErrors": [],
+            "outcome": "killed",
+            "validation": {
+              "status": "killed",
+              "testing": {
+                "status": 1,
+                "signal": null,
+                "output": [
+                  null,
+                  "\n\n\n\n  Token transfer events\n    1) emits Transfer with the sender, recipient, and amount\n\n\n  0 passing (317ms)\n  1 failing\n\n  1) Token transfer events\n       emits Transfer with the sender, recipient, and amount:\n     AssertionError: Expected event \"Transfer\" to be emitted, but it wasn't\n      at /home/morena/GitHub/hardhat-tutorial/Token/node_modules/@nomicfoundation/hardhat-chai-matchers/src/internal/emit.ts:130:20\n      at Context.<anonymous> (test/alchemist_Token_mf5a194b3_attempt-1.js:9:5)\n\n\n\n",
+                  "WARNING: You are currently using Node.js v18.18.0, which is not supported by Hardhat. This can lead to unexpected behavior. See https://v2.hardhat.org/nodejs-versions\n"
+                ],
+                "pid": 38012,
+                "stdout": "\n\n\n\n  Token transfer events\n    1) emits Transfer with the sender, recipient, and amount\n\n\n  0 passing (317ms)\n  1 failing\n\n  1) Token transfer events\n       emits Transfer with the sender, recipient, and amount:\n     AssertionError: Expected event \"Transfer\" to be emitted, but it wasn't\n      at /home/morena/GitHub/hardhat-tutorial/Token/node_modules/@nomicfoundation/hardhat-chai-matchers/src/internal/emit.ts:130:20\n      at Context.<anonymous> (test/alchemist_Token_mf5a194b3_attempt-1.js:9:5)\n\n\n\n",
+                "stderr": "WARNING: You are currently using Node.js v18.18.0, which is not supported by Hardhat. This can lead to unexpected behavior. See https://v2.hardhat.org/nodejs-versions\n"
+              }
+            }
+          }
+        ],
+        "events": [
+          {
+            "Mutant_id": "mf5a194b3",
+            "Phase": "Generate-Hypothesis",
+            "Attempt": 1,
+            "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/interactions/mf5a194b3-Generate-Hypothesis-1-d9e978.json",
+            "Time": 3.896,
+            "Result": true,
+            "Model": "gpt-6-luna",
+            "Usage": {
+              "input_tokens": 366,
+              "output_tokens": 347,
+              "total_tokens": 713,
+              "cached_input_tokens": 0,
+              "reasoning_tokens": 122
+            },
+            "Estimated_cost_USD": 0.0002101,
+            "Pricing": {
+              "currency": "USD",
+              "per_million_tokens": {
+                "input": 0.1,
+                "cached_input": 0.01,
+                "output": 0.5
+              },
+              "as_of": "2026-11-05",
+              "tier": "standard"
+            }
+          },
+          {
+            "Mutant_id": "mf5a194b3",
+            "Phase": "Generate-Test",
+            "Attempt": 1,
+            "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/interactions/mf5a194b3-Generate-Test-1-e3183a.json",
+            "Time": 2.456,
+            "Result": true,
+            "Model": "gpt-6-luna",
+            "Usage": {
+              "input_tokens": 1281,
+              "output_tokens": 223,
+              "total_tokens": 1504,
+              "cached_input_tokens": 0,
+              "reasoning_tokens": 102
+            },
+            "Estimated_cost_USD": 0.0002396,
+            "Pricing": {
+              "currency": "USD",
+              "per_million_tokens": {
+                "input": 0.1,
+                "cached_input": 0.01,
+                "output": 0.5
+              },
+              "as_of": "2026-11-05",
+              "tier": "standard"
+            }
+          },
+          {
+            "Mutant_id": "mf5a194b3",
+            "Phase": "Pretest",
+            "Attempt": 1,
+            "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/generated_tests/alchemist_Token_mf5a194b3_attempt-1_fix-0.js",
+            "Time": 0.909,
+            "Result": true
+          },
+          {
+            "Mutant_id": "mf5a194b3",
+            "Phase": "Mutation-Test",
+            "Attempt": 1,
+            "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/test/alchemist_Token_mf5a194b3_attempt-1.js",
+            "Time": 1.47,
+            "Result": "killed"
+          }
+        ]
+      }
+    },
+    {
+      "file": "/home/morena/GitHub/hardhat-tutorial/Token/contracts/Token.sol",
+      "functionName": "transfer",
+      "start": 1595,
+      "end": 1656,
+      "startLine": 47,
+      "endLine": 47,
+      "original": "require(balances[msg.sender] >= amount, \"Not enough tokens\");",
+      "replace": "/* require(balances[msg.sender] >= amount, \"Not enough tokens\"); */",
+      "operator": "EHD",
+      "status": "killed",
+      "testingTime": 2015,
+      "id": "m46b8cd86",
+      "diff": "---|         require(balances[msg.sender] >= amount, \"Not enough tokens\");\n+++|         /* require(balances[msg.sender] >= amount, \"Not enough tokens\"); */\n",
+      "context": {
+        "solidity": {
+          "code": "// contracts/Token.sol:43 (Token)\nfunction transfer(address to, uint256 amount) external { require(balances[msg.sender] >= amount, \"Not enough tokens\"); balances[msg.sender] -= amount; balances[to] += amount; emit Transfer(msg.sender, to, amount); }"
+        },
+        "testing": {
+          "projectDependencies": "hardhat@2.28.2, ethers@6.16.0, chai@4.3.10, @nomicfoundation/hardhat-ethers@3.1.3, @nomicfoundation/hardhat-chai-matchers@2.1.2, @nomicfoundation/hardhat-network-helpers@1.1.2",
+          "exampleTest": {
+            "file": "test/Token.js",
+            "text": "const { expect } = require(\"chai\");\n\ndescribe(\"Token contract\", function () {\n  let owner, addr1, addr2;\n  let hardhatToken;\n\n  /**\n   * Helper function to deploy the Token contract\n   * and set up test signers.\n   */\n  async function deployToken() {\n    [owner, addr1, addr2] = await ethers.getSigners();\n    hardhatToken = await ethers.deployContract(\"Token\");\n    await hardhatToken.waitForDeployment();\n  }\n\n  // ====================\n  // Deployment Tests\n  // ====================\n  \n\n  // ====================\n  // Transaction Tests\n  // ====================\n  describe(\"Transactions\", function () {\n    /**\n     * Test token transfer from owner to another account,\n     * followed by a transfer between non-owner accounts.\n     */\n    \n\n    /**\n     * Test that transfers fail if the sender does not have\n     * a sufficient token balance.\n     */\n    it(\"Should fail if sender doesn't have enough tokens\", async function () {\n      await deployToken();\n\n      const initialOwnerBalance = await hardhatToken.balanceOf(owner.address);\n\n      // Attempt to transfer from addr1, which has 0 tokens\n      await expect(\n        hardhatToken.connect(addr1).transfer(owner.address, 1)\n      ).to.be.revertedWith(\"Not enough tokens\");\n\n      // Ensure owner's balance hasn't changed\n      expect(await hardhatToken.balanceOf(owner.address)).to.equal(\n        initialOwnerBalance\n      );\n    });\n  });\n});"
+          }
+        }
+      },
+      "alchemist": {
+        "targeted": false,
+        "selectionReason": "filtered-out",
+        "state": "not-selected",
+        "startedAt": null,
+        "completedAt": null,
+        "hypothesesAttempted": 0,
+        "repairsAttempted": 0,
+        "testsGenerated": 0,
+        "validTestGenerated": false,
+        "killedByGeneratedTest": false,
+        "finalOutcome": null,
+        "killerTest": null,
+        "error": null,
+        "attempts": [],
+        "events": []
+      }
+    },
+    {
+      "file": "/home/morena/GitHub/hardhat-tutorial/Token/contracts/Token.sol",
+      "functionName": "stateVariable",
+      "start": 507,
+      "end": 514,
+      "startLine": 15,
+      "endLine": 15,
+      "original": "1000000",
+      "replace": "999999",
+      "operator": "ILR",
+      "status": "killed",
+      "testingTime": 1874,
+      "id": "mb4c8a639",
+      "diff": "---|     uint256 public totalSupply = 1000000;\n+++|     uint256 public totalSupply = 999999;\n",
+      "context": {
+        "solidity": {
+          "code": "// contracts/Token.sol:15 (Token)\nuint256 public totalSupply = 1000000;"
+        },
+        "testing": {
+          "projectDependencies": "hardhat@2.28.2, ethers@6.16.0, chai@4.3.10, @nomicfoundation/hardhat-ethers@3.1.3, @nomicfoundation/hardhat-chai-matchers@2.1.2, @nomicfoundation/hardhat-network-helpers@1.1.2",
+          "exampleTest": {
+            "file": "test/Token.js",
+            "text": "const { expect } = require(\"chai\");\n\ndescribe(\"Token contract\", function () {\n  let owner, addr1, addr2;\n  let hardhatToken;\n\n  /**\n   * Helper function to deploy the Token contract\n   * and set up test signers.\n   */\n  async function deployToken() {\n    [owner, addr1, addr2] = await ethers.getSigners();\n    hardhatToken = await ethers.deployContract(\"Token\");\n    await hardhatToken.waitForDeployment();\n  }\n\n  // ====================\n  // Deployment Tests\n  // ====================\n  \n\n  // ====================\n  // Transaction Tests\n  // ====================\n  describe(\"Transactions\", function () {\n    /**\n     * Test token transfer from owner to another account,\n     * followed by a transfer between non-owner accounts.\n     */\n    it(\"Should transfer tokens between accounts\", async function () {\n      await deployToken();\n\n      // Owner transfers 30 tokens to addr1\n      await expect(\n        hardhatToken.transfer(addr1.address, 30)\n      ).to.changeTokenBalances(hardhatToken, [owner, addr1], [-30, 30]);\n\n      // addr1 transfers 30 tokens to addr2\n      await expect(\n        hardhatToken.connect(addr1).transfer(addr2.address, 30)\n      ).to.changeTokenBalances(hardhatToken, [addr1, addr2], [-30, 30]);\n    });\n\n    /**\n     * Test that transfers fail if the sender does not have\n     * a sufficient token balance.\n     */\n    \n  });\n});"
+          }
+        }
+      },
+      "alchemist": {
+        "targeted": false,
+        "selectionReason": "filtered-out",
+        "state": "not-selected",
+        "startedAt": null,
+        "completedAt": null,
+        "hypothesesAttempted": 0,
+        "repairsAttempted": 0,
+        "testsGenerated": 0,
+        "validTestGenerated": false,
+        "killedByGeneratedTest": false,
+        "finalOutcome": null,
+        "killerTest": null,
+        "error": null,
+        "attempts": [],
+        "events": []
+      }
+    },
+    {
+      "file": "/home/morena/GitHub/hardhat-tutorial/Token/contracts/Token.sol",
+      "functionName": "stateVariable",
+      "start": 507,
+      "end": 514,
+      "startLine": 15,
+      "endLine": 15,
+      "original": "1000000",
+      "replace": "1000001",
+      "operator": "ILR",
+      "status": "killed",
+      "testingTime": 1896,
+      "id": "maefc1945",
+      "diff": "---|     uint256 public totalSupply = 1000000;\n+++|     uint256 public totalSupply = 1000001;\n",
+      "context": {
+        "solidity": {
+          "code": "// contracts/Token.sol:15 (Token)\nuint256 public totalSupply = 1000000;"
+        },
+        "testing": {
+          "projectDependencies": "hardhat@2.28.2, ethers@6.16.0, chai@4.3.10, @nomicfoundation/hardhat-ethers@3.1.3, @nomicfoundation/hardhat-chai-matchers@2.1.2, @nomicfoundation/hardhat-network-helpers@1.1.2",
+          "exampleTest": {
+            "file": "test/Token.js",
+            "text": "const { expect } = require(\"chai\");\n\ndescribe(\"Token contract\", function () {\n  let owner, addr1, addr2;\n  let hardhatToken;\n\n  /**\n   * Helper function to deploy the Token contract\n   * and set up test signers.\n   */\n  async function deployToken() {\n    [owner, addr1, addr2] = await ethers.getSigners();\n    hardhatToken = await ethers.deployContract(\"Token\");\n    await hardhatToken.waitForDeployment();\n  }\n\n  // ====================\n  // Deployment Tests\n  // ====================\n  \n\n  // ====================\n  // Transaction Tests\n  // ====================\n  describe(\"Transactions\", function () {\n    /**\n     * Test token transfer from owner to another account,\n     * followed by a transfer between non-owner accounts.\n     */\n    it(\"Should transfer tokens between accounts\", async function () {\n      await deployToken();\n\n      // Owner transfers 30 tokens to addr1\n      await expect(\n        hardhatToken.transfer(addr1.address, 30)\n      ).to.changeTokenBalances(hardhatToken, [owner, addr1], [-30, 30]);\n\n      // addr1 transfers 30 tokens to addr2\n      await expect(\n        hardhatToken.connect(addr1).transfer(addr2.address, 30)\n      ).to.changeTokenBalances(hardhatToken, [addr1, addr2], [-30, 30]);\n    });\n\n    /**\n     * Test that transfers fail if the sender does not have\n     * a sufficient token balance.\n     */\n    \n  });\n});"
+          }
+        }
+      },
+      "alchemist": {
+        "targeted": false,
+        "selectionReason": "filtered-out",
+        "state": "not-selected",
+        "startedAt": null,
+        "completedAt": null,
+        "hypothesesAttempted": 0,
+        "repairsAttempted": 0,
+        "testsGenerated": 0,
+        "validTestGenerated": false,
+        "killedByGeneratedTest": false,
+        "finalOutcome": null,
+        "killerTest": null,
+        "error": null,
+        "attempts": [],
+        "events": []
+      }
+    },
+    {
+      "file": "/home/morena/GitHub/hardhat-tutorial/Token/contracts/Token.sol",
+      "functionName": "balanceOf",
+      "start": 2205,
+      "end": 2230,
+      "startLine": 64,
+      "endLine": 64,
+      "original": "return balances[account];",
+      "replace": "/* return balances[account]; */",
+      "operator": "RSD",
+      "status": "killed",
+      "testingTime": 2004,
+      "id": "me41b45bc",
+      "diff": "---|         return balances[account];\n+++|         /* return balances[account]; */\n",
+      "context": {
+        "solidity": {
+          "code": "// contracts/Token.sol:63 (Token)\nfunction balanceOf(address account) external view returns (uint256) { return balances[account]; }"
+        },
+        "testing": {
+          "projectDependencies": "hardhat@2.28.2, ethers@6.16.0, chai@4.3.10, @nomicfoundation/hardhat-ethers@3.1.3, @nomicfoundation/hardhat-chai-matchers@2.1.2, @nomicfoundation/hardhat-network-helpers@1.1.2",
+          "exampleTest": {
+            "file": "test/Token.js",
+            "text": "const { expect } = require(\"chai\");\n\ndescribe(\"Token contract\", function () {\n  let owner, addr1, addr2;\n  let hardhatToken;\n\n  /**\n   * Helper function to deploy the Token contract\n   * and set up test signers.\n   */\n  async function deployToken() {\n    [owner, addr1, addr2] = await ethers.getSigners();\n    hardhatToken = await ethers.deployContract(\"Token\");\n    await hardhatToken.waitForDeployment();\n  }\n\n  // ====================\n  // Deployment Tests\n  // ====================\n  describe(\"Deployment\", function () {\n\n    /**\n     * Test to ensure that the total supply of tokens is 1_000_000\n     */\n    \n\n    /**\n     * Test to ensure that the total supply of tokens\n     * is assigned to the owner's balance after deployment.\n     */\n    it(\"Should assign the total supply of tokens to the owner\", async function () {\n      await deployToken();\n      const ownerAddress = owner.address;\n      const ownerBalance = await hardhatToken.balanceOf(ownerAddress); //owner balance\n      const totalSupply = await hardhatToken.totalSupply(); // actual supply\n      expect(ownerBalance).to.equal(totalSupply);\n    });\n  });\n\n  // ====================\n  // Transaction Tests\n  // ====================\n  \n});"
+          }
+        }
+      },
+      "alchemist": {
+        "targeted": false,
+        "selectionReason": "filtered-out",
+        "state": "not-selected",
+        "startedAt": null,
+        "completedAt": null,
+        "hypothesesAttempted": 0,
+        "repairsAttempted": 0,
+        "testsGenerated": 0,
+        "validTestGenerated": false,
+        "killedByGeneratedTest": false,
+        "finalOutcome": null,
+        "killerTest": null,
+        "error": null,
+        "attempts": [],
+        "events": []
+      }
+    },
+    {
+      "file": "/home/morena/GitHub/hardhat-tutorial/Token/contracts/Token.sol",
+      "functionName": "stateVariable",
+      "start": 339,
+      "end": 357,
+      "startLine": 11,
+      "endLine": 11,
+      "original": "\"My Hardhat Token\"",
+      "replace": "\"\"",
+      "operator": "SLR",
+      "status": "live",
+      "testingTime": 1924,
+      "id": "mfc704741",
+      "diff": "---|     string public name = \"My Hardhat Token\";\n+++|     string public name = \"\";\n",
+      "context": {
+        "solidity": {
+          "code": "// contracts/Token.sol:9 (Token)\ncontract Token { string public name = \"My Hardhat Token\"; string public symbol = \"MHT\"; uint256 public totalSupply = 1000000; address public owner; mapping(address => uint256) balances; event Transfer(address indexed _from, address indexed _to, uint256 _value); constructor() { balances[msg.sender] = totalSupply; owner = msg.sender; } function transfer(address to, uint256 amount) external { require(balances[msg.sender] >= amount, \"Not enough tokens\"); balances[msg.sender] -= amount; balances[to] += amount; emit Transfer(msg.sender, to, amount); } function balanceOf(address account) external view returns (uint256) { return balances[account]; } }"
+        },
+        "testing": {
+          "projectDependencies": "hardhat@2.28.2, ethers@6.16.0, chai@4.3.10, @nomicfoundation/hardhat-ethers@3.1.3, @nomicfoundation/hardhat-chai-matchers@2.1.2, @nomicfoundation/hardhat-network-helpers@1.1.2",
+          "exampleTest": {
+            "file": "test/Token.js",
+            "text": "const { expect } = require(\"chai\");\n\ndescribe(\"Token contract\", function () {\n  let owner, addr1, addr2;\n  let hardhatToken;\n\n  /**\n   * Helper function to deploy the Token contract\n   * and set up test signers.\n   */\n  async function deployToken() {\n    [owner, addr1, addr2] = await ethers.getSigners();\n    hardhatToken = await ethers.deployContract(\"Token\");\n    await hardhatToken.waitForDeployment();\n  }\n\n  // ====================\n  // Deployment Tests\n  // ====================\n  \n\n  // ====================\n  // Transaction Tests\n  // ====================\n  describe(\"Transactions\", function () {\n    /**\n     * Test token transfer from owner to another account,\n     * followed by a transfer between non-owner accounts.\n     */\n    it(\"Should transfer tokens between accounts\", async function () {\n      await deployToken();\n\n      // Owner transfers 30 tokens to addr1\n      await expect(\n        hardhatToken.transfer(addr1.address, 30)\n      ).to.changeTokenBalances(hardhatToken, [owner, addr1], [-30, 30]);\n\n      // addr1 transfers 30 tokens to addr2\n      await expect(\n        hardhatToken.connect(addr1).transfer(addr2.address, 30)\n      ).to.changeTokenBalances(hardhatToken, [addr1, addr2], [-30, 30]);\n    });\n\n    /**\n     * Test that transfers fail if the sender does not have\n     * a sufficient token balance.\n     */\n    \n  });\n});"
+          }
+        }
+      },
+      "alchemist": {
+        "targeted": true,
+        "selectionReason": "selected",
+        "state": "completed",
+        "startedAt": "2026-11-27T15:05:27.570Z",
+        "completedAt": "2026-11-27T15:05:33.139Z",
+        "hypothesesAttempted": 1,
+        "repairsAttempted": 0,
+        "testsGenerated": 1,
+        "validTestGenerated": true,
+        "killedByGeneratedTest": true,
+        "finalOutcome": "killed",
+        "killerTest": "alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/killer_tests/alchemist_Token_mfc704741_attempt-1.js",
+        "error": null,
+        "attempts": [
+          {
+            "number": 1,
+            "hypothesis": "1) **Hypothesis:** On deployment, the original contract’s public `name()` getter returns `\"My Hardhat Token\"`, while the mutant’s getter returns an empty string.\n\n2) **Test plan:**\n- **Preconditions:** Deploy `Token` from any account. No additional setup, balances, or time conditions are required.\n- **Actions:** Call the public `name()` getter.\n- **Original outcome:** The call returns `\"My Hardhat Token\"`.\n- **Mutant outcome:** The call returns `\"\"` because the mutation changes the initialized `name` value.\n- **Distinguishing assertion:** Assert that `name()` equals `\"My Hardhat Token\"`; this passes on the original and fails on the mutant.",
+            "latestCode": "const { expect } = require(\"chai\");\n\ndescribe(\"Token contract\", function () {\n  it(\"Should return the initialized token name\", async function () {\n    const token = await ethers.deployContract(\"Token\");\n    await token.waitForDeployment();\n\n    expect(await token.name()).to.equal(\"My Hardhat Token\");\n  });\n});\n",
+            "pretests": [
+              {
+                "repair": 0,
+                "valid": true,
+                "diagnostics": "\n\nCompiled 1 Solidity file successfully (evm target: paris).\n\n\n  Token contract\n    ✔ Should return the initialized token name (310ms)\n\n\n  1 passing (311ms)\n\n\nWARNING: You are currently using Node.js v18.18.0, which is not supported by Hardhat. This can lead to unexpected behavior. See https://v2.hardhat.org/nodejs-versions\n",
+                "testFile": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/generated_tests/alchemist_Token_mfc704741_attempt-1_fix-0.js"
+              }
+            ],
+            "formatErrors": [],
+            "outcome": "killed",
+            "validation": {
+              "status": "killed",
+              "testing": {
+                "status": 1,
+                "signal": null,
+                "output": [
+                  null,
+                  "\n\n\n\n  Token contract\n    1) Should return the initialized token name\n\n\n  0 passing (304ms)\n  1 failing\n\n  1) Token contract\n       Should return the initialized token name:\n\n      AssertionError: expected '' to equal 'My Hardhat Token'\n      + expected - actual\n\n      +My Hardhat Token\n      \n      at Context.<anonymous> (test/alchemist_Token_mfc704741_attempt-1.js:8:35)\n\n\n\n",
+                  "WARNING: You are currently using Node.js v18.18.0, which is not supported by Hardhat. This can lead to unexpected behavior. See https://v2.hardhat.org/nodejs-versions\n"
+                ],
+                "pid": 38175,
+                "stdout": "\n\n\n\n  Token contract\n    1) Should return the initialized token name\n\n\n  0 passing (304ms)\n  1 failing\n\n  1) Token contract\n       Should return the initialized token name:\n\n      AssertionError: expected '' to equal 'My Hardhat Token'\n      + expected - actual\n\n      +My Hardhat Token\n      \n      at Context.<anonymous> (test/alchemist_Token_mfc704741_attempt-1.js:8:35)\n\n\n\n",
+                "stderr": "WARNING: You are currently using Node.js v18.18.0, which is not supported by Hardhat. This can lead to unexpected behavior. See https://v2.hardhat.org/nodejs-versions\n"
+              }
+            }
+          }
+        ],
+        "events": [
+          {
+            "Mutant_id": "mfc704741",
+            "Phase": "Generate-Hypothesis",
+            "Attempt": 1,
+            "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/interactions/mfc704741-Generate-Hypothesis-1-840bf8.json",
+            "Time": 1.915,
+            "Result": true,
+            "Model": "gpt-6-luna",
+            "Usage": {
+              "input_tokens": 459,
+              "output_tokens": 152,
+              "total_tokens": 611,
+              "cached_input_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "Estimated_cost_USD": 0.0001219,
+            "Pricing": {
+              "currency": "USD",
+              "per_million_tokens": {
+                "input": 0.1,
+                "cached_input": 0.01,
+                "output": 0.5
+              },
+              "as_of": "2026-11-05",
+              "tier": "standard"
+            }
+          },
+          {
+            "Mutant_id": "mfc704741",
+            "Phase": "Generate-Test",
+            "Attempt": 1,
+            "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/interactions/mfc704741-Generate-Test-1-5f9349.json",
+            "Time": 1.317,
+            "Result": true,
+            "Model": "gpt-6-luna",
+            "Usage": {
+              "input_tokens": 1307,
+              "output_tokens": 73,
+              "total_tokens": 1380,
+              "cached_input_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "Estimated_cost_USD": 0.0001672,
+            "Pricing": {
+              "currency": "USD",
+              "per_million_tokens": {
+                "input": 0.1,
+                "cached_input": 0.01,
+                "output": 0.5
+              },
+              "as_of": "2026-11-05",
+              "tier": "standard"
+            }
+          },
+          {
+            "Mutant_id": "mfc704741",
+            "Phase": "Pretest",
+            "Attempt": 1,
+            "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/generated_tests/alchemist_Token_mfc704741_attempt-1_fix-0.js",
+            "Time": 0.901,
+            "Result": true
+          },
+          {
+            "Mutant_id": "mfc704741",
+            "Phase": "Mutation-Test",
+            "Attempt": 1,
+            "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/test/alchemist_Token_mfc704741_attempt-1.js",
+            "Time": 1.426,
+            "Result": "killed"
+          }
+        ]
+      }
+    },
+    {
+      "file": "/home/morena/GitHub/hardhat-tutorial/Token/contracts/Token.sol",
+      "functionName": "stateVariable",
+      "start": 386,
+      "end": 391,
+      "startLine": 12,
+      "endLine": 12,
+      "original": "\"MHT\"",
+      "replace": "\"\"",
+      "operator": "SLR",
+      "status": "live",
+      "testingTime": 1936,
+      "id": "m19b0a333",
+      "diff": "---|     string public symbol = \"MHT\";\n+++|     string public symbol = \"\";\n",
+      "context": {
+        "solidity": {
+          "code": "// contracts/Token.sol:9 (Token)\ncontract Token { string public name = \"My Hardhat Token\"; string public symbol = \"MHT\"; uint256 public totalSupply = 1000000; address public owner; mapping(address => uint256) balances; event Transfer(address indexed _from, address indexed _to, uint256 _value); constructor() { balances[msg.sender] = totalSupply; owner = msg.sender; } function transfer(address to, uint256 amount) external { require(balances[msg.sender] >= amount, \"Not enough tokens\"); balances[msg.sender] -= amount; balances[to] += amount; emit Transfer(msg.sender, to, amount); } function balanceOf(address account) external view returns (uint256) { return balances[account]; } }"
+        },
+        "testing": {
+          "projectDependencies": "hardhat@2.28.2, ethers@6.16.0, chai@4.3.10, @nomicfoundation/hardhat-ethers@3.1.3, @nomicfoundation/hardhat-chai-matchers@2.1.2, @nomicfoundation/hardhat-network-helpers@1.1.2",
+          "exampleTest": {
+            "file": "test/Token.js",
+            "text": "const { expect } = require(\"chai\");\n\ndescribe(\"Token contract\", function () {\n  let owner, addr1, addr2;\n  let hardhatToken;\n\n  /**\n   * Helper function to deploy the Token contract\n   * and set up test signers.\n   */\n  async function deployToken() {\n    [owner, addr1, addr2] = await ethers.getSigners();\n    hardhatToken = await ethers.deployContract(\"Token\");\n    await hardhatToken.waitForDeployment();\n  }\n\n  // ====================\n  // Deployment Tests\n  // ====================\n  \n\n  // ====================\n  // Transaction Tests\n  // ====================\n  describe(\"Transactions\", function () {\n    /**\n     * Test token transfer from owner to another account,\n     * followed by a transfer between non-owner accounts.\n     */\n    it(\"Should transfer tokens between accounts\", async function () {\n      await deployToken();\n\n      // Owner transfers 30 tokens to addr1\n      await expect(\n        hardhatToken.transfer(addr1.address, 30)\n      ).to.changeTokenBalances(hardhatToken, [owner, addr1], [-30, 30]);\n\n      // addr1 transfers 30 tokens to addr2\n      await expect(\n        hardhatToken.connect(addr1).transfer(addr2.address, 30)\n      ).to.changeTokenBalances(hardhatToken, [addr1, addr2], [-30, 30]);\n    });\n\n    /**\n     * Test that transfers fail if the sender does not have\n     * a sufficient token balance.\n     */\n    \n  });\n});"
+          }
+        }
+      },
+      "alchemist": {
+        "targeted": true,
+        "selectionReason": "selected",
+        "state": "completed",
+        "startedAt": "2026-11-27T15:05:33.142Z",
+        "completedAt": "2026-11-27T15:05:38.922Z",
+        "hypothesesAttempted": 1,
+        "repairsAttempted": 0,
+        "testsGenerated": 1,
+        "validTestGenerated": true,
+        "killedByGeneratedTest": true,
+        "finalOutcome": "killed",
+        "killerTest": "alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/killer_tests/alchemist_Token_m19b0a333_attempt-1.js",
+        "error": null,
+        "attempts": [
+          {
+            "number": 1,
+            "hypothesis": "1) **Hypothesis:** When `symbol()` is called on a newly deployed token, the original returns `\"MHT\"` while the mutant returns an empty string.\n\n2) **Test plan:**\n- **Preconditions:** Deploy a fresh `Token` contract; no other setup is required.\n- **Actions:** Call the public `symbol()` getter.\n- **Original outcome:** The call returns `\"MHT\"`.\n- **Mutant outcome:** The call returns `\"\"` because the mutation changes the initialized `symbol` value.\n- **Distinguishing assertion:** Assert that `symbol()` equals `\"MHT\"`; this passes on the original and fails on the mutant.",
+            "latestCode": "const { expect } = require(\"chai\");\nconst { ethers } = require(\"hardhat\");\n\ndescribe(\"Token symbol\", function () {\n  it(\"returns the initialized symbol\", async function () {\n    const token = await ethers.deployContract(\"Token\");\n    await token.waitForDeployment();\n\n    expect(await token.symbol()).to.equal(\"MHT\");\n  });\n});\n",
+            "pretests": [
+              {
+                "repair": 0,
+                "valid": true,
+                "diagnostics": "\n\nCompiled 1 Solidity file successfully (evm target: paris).\n\n\n  Token symbol\n    ✔ returns the initialized symbol (319ms)\n\n\n  1 passing (319ms)\n\n\nWARNING: You are currently using Node.js v18.18.0, which is not supported by Hardhat. This can lead to unexpected behavior. See https://v2.hardhat.org/nodejs-versions\n",
+                "testFile": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/generated_tests/alchemist_Token_m19b0a333_attempt-1_fix-0.js"
+              }
+            ],
+            "formatErrors": [],
+            "outcome": "killed",
+            "validation": {
+              "status": "killed",
+              "testing": {
+                "status": 1,
+                "signal": null,
+                "output": [
+                  null,
+                  "\n\n\n\n  Token symbol\n    1) returns the initialized symbol\n\n\n  0 passing (315ms)\n  1 failing\n\n  1) Token symbol\n       returns the initialized symbol:\n\n      AssertionError: expected '' to equal 'MHT'\n      + expected - actual\n\n      +MHT\n      \n      at Context.<anonymous> (test/alchemist_Token_m19b0a333_attempt-1.js:9:37)\n\n\n\n",
+                  "WARNING: You are currently using Node.js v18.18.0, which is not supported by Hardhat. This can lead to unexpected behavior. See https://v2.hardhat.org/nodejs-versions\n"
+                ],
+                "pid": 38350,
+                "stdout": "\n\n\n\n  Token symbol\n    1) returns the initialized symbol\n\n\n  0 passing (315ms)\n  1 failing\n\n  1) Token symbol\n       returns the initialized symbol:\n\n      AssertionError: expected '' to equal 'MHT'\n      + expected - actual\n\n      +MHT\n      \n      at Context.<anonymous> (test/alchemist_Token_m19b0a333_attempt-1.js:9:37)\n\n\n\n",
+                "stderr": "WARNING: You are currently using Node.js v18.18.0, which is not supported by Hardhat. This can lead to unexpected behavior. See https://v2.hardhat.org/nodejs-versions\n"
+              }
+            }
+          }
+        ],
+        "events": [
+          {
+            "Mutant_id": "m19b0a333",
+            "Phase": "Generate-Hypothesis",
+            "Attempt": 1,
+            "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/interactions/m19b0a333-Generate-Hypothesis-1-16cb84.json",
+            "Time": 2.168,
+            "Result": true,
+            "Model": "gpt-6-luna",
+            "Usage": {
+              "input_tokens": 459,
+              "output_tokens": 139,
+              "total_tokens": 598,
+              "cached_input_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "Estimated_cost_USD": 0.0001154,
+            "Pricing": {
+              "currency": "USD",
+              "per_million_tokens": {
+                "input": 0.1,
+                "cached_input": 0.01,
+                "output": 0.5
+              },
+              "as_of": "2026-11-05",
+              "tier": "standard"
+            }
+          },
+          {
+            "Mutant_id": "m19b0a333",
+            "Phase": "Generate-Test",
+            "Attempt": 1,
+            "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/interactions/m19b0a333-Generate-Test-1-4b4521.json",
+            "Time": 1.226,
+            "Result": true,
+            "Model": "gpt-6-luna",
+            "Usage": {
+              "input_tokens": 1294,
+              "output_tokens": 79,
+              "total_tokens": 1373,
+              "cached_input_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "Estimated_cost_USD": 0.0001689,
+            "Pricing": {
+              "currency": "USD",
+              "per_million_tokens": {
+                "input": 0.1,
+                "cached_input": 0.01,
+                "output": 0.5
+              },
+              "as_of": "2026-11-05",
+              "tier": "standard"
+            }
+          },
+          {
+            "Mutant_id": "m19b0a333",
+            "Phase": "Pretest",
+            "Attempt": 1,
+            "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/generated_tests/alchemist_Token_m19b0a333_attempt-1_fix-0.js",
+            "Time": 0.902,
+            "Result": true
+          },
+          {
+            "Mutant_id": "m19b0a333",
+            "Phase": "Mutation-Test",
+            "Attempt": 1,
+            "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/test/alchemist_Token_m19b0a333_attempt-1.js",
+            "Time": 1.473,
+            "Result": "killed"
+          }
+        ]
+      }
+    }
+  ]
+}

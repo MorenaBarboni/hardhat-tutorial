@@ -1,0 +1,56 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a Solidity smart contract tester generating mutation-guided test cases. You must generate a test case that passes on the original contract and fails on the specified mutant."
+    },
+    {
+      "role": "user",
+      "content": "Instructions:\n1 - Propose one falsifiable hypothesis to kill  mutant m970dd13e of Token.sol: a prediction of how, under specific conditions, the original and mutant differ in externally observable behavior.\n2 - Form one concrete test plan to expose that difference. The eventual test must pass on the original and fail on the mutant. Reason about how public calls reach the mutation, trigger divergent execution, and produce an observable difference.\n\nContext:\n    Target function: transfer\n\n    Mutation site diff (---| is the original line; +++| is the mutated line):\n```diff\n---|         balances[to] += amount;\n+++|         balances[to] = amount;\n\n```\n\n    \nOriginal Solidity code relevant to the mutation:\n// contracts/Token.sol:43 (Token)\nfunction transfer(address to, uint256 amount) external { require(balances[msg.sender] >= amount, \"Not enough tokens\"); balances[msg.sender] -= amount; balances[to] += amount; emit Transfer(msg.sender, to, amount); }\n\n    \n\nOutput Format:\n1) Hypothesis: one concise prediction of the observable behavioral difference and the conditions that trigger it.\n2) Test plan:\n- Preconditions: required setup, accounts, balances, storage, and time.\n- Actions: ordered public calls with concrete arguments and callers.\n- Original outcome: expected observable result.\n- Mutant outcome: predicted contrasting result and its cause.\n- Distinguishing assertion: precise check that passes on the original and fails on the mutant.\n\nReturn only the hypothesis and test plan; do not generate code yet."
+    },
+    {
+      "role": "assistant",
+      "content": "1) **Hypothesis:** If a recipient already has tokens, `transfer` preserves them in the original by adding the transferred amount, but the mutant overwrites the recipient’s balance with that amount.\n\n2) **Test plan:**\n- **Preconditions:** Use a funded account `A` with at least 17 tokens and a distinct account `B`. No time-dependent setup is required.\n- **Actions:** From `A`, call `transfer(B, 10)`. Then, still from `A`, call `transfer(B, 7)`.\n- **Original outcome:** `B`’s balance is 17 after the two transfers.\n- **Mutant outcome:** `B`’s balance is 7, because the second transfer overwrites the balance established by the first.\n- **Distinguishing assertion:** Assert that `B`’s balance is 17 after both calls. This passes on the original and fails on the mutant."
+    },
+    {
+      "role": "user",
+      "content": "Instructions:\n1 - Implement the preceding test plan to kill the mutant of Token.sol.\n2 - Adapt setup details to verified project conventions (e.g., concrete deployments instead of abstract contracts or mocks), preserving the hypothesis's distinguishing conditions, exact mutation target and assertion.\n\nRequirements:\n- Generate a single hardhat test case in javascript, in a complete executable file with all imports and setup.\n\n- Match the project's module format, installed library versions and available assertion plugins, following the supplied conventions.\n- Do not use mocks, placeholders, undefined variables or functions/elements absent from the contract.\n- Satisfy initialization, permissions and earlier guards so the scenario reaches the mutation. \n- Assert the precise original outcome that the mutant violates. A revert is a valid expected outcome when justified by the original behavior.\n\nContext:\n\nProject dependencies and conventions:\nhardhat@2.28.2, ethers@6.16.0, chai@4.3.10, @nomicfoundation/hardhat-ethers@3.1.3, @nomicfoundation/hardhat-chai-matchers@2.1.2, @nomicfoundation/hardhat-network-helpers@1.1.2\n\n\nExample of existing test case forToken.sol (reference for project style, setup and API usage){\n  \"file\": \"test/Token.js\",\n  \"text\": \"const { expect } = require(\\\"chai\\\");\\n\\ndescribe(\\\"Token contract\\\", function () {\\n  let owner, addr1, addr2;\\n  let hardhatToken;\\n\\n  /**\\n   * Helper function to deploy the Token contract\\n   * and set up test signers.\\n   */\\n  async function deployToken() {\\n    [owner, addr1, addr2] = await ethers.getSigners();\\n    hardhatToken = await ethers.deployContract(\\\"Token\\\");\\n    await hardhatToken.waitForDeployment();\\n  }\\n\\n  // ====================\\n  // Deployment Tests\\n  // ====================\\n  \\n\\n  // ====================\\n  // Transaction Tests\\n  // ====================\\n  describe(\\\"Transactions\\\", function () {\\n    /**\\n     * Test token transfer from owner to another account,\\n     * followed by a transfer between non-owner accounts.\\n     */\\n    it(\\\"Should transfer tokens between accounts\\\", async function () {\\n      await deployToken();\\n\\n      // Owner transfers 30 tokens to addr1\\n      await expect(\\n        hardhatToken.transfer(addr1.address, 30)\\n      ).to.changeTokenBalances(hardhatToken, [owner, addr1], [-30, 30]);\\n\\n      // addr1 transfers 30 tokens to addr2\\n      await expect(\\n        hardhatToken.connect(addr1).transfer(addr2.address, 30)\\n      ).to.changeTokenBalances(hardhatToken, [addr1, addr2], [-30, 30]);\\n    });\\n\\n    /**\\n     * Test that transfers fail if the sender does not have\\n     * a sufficient token balance.\\n     */\\n    \\n  });\\n});\"\n}\n\n\nOutput Format:\nReturn exactly one fenced javascript code block containing the complete test file. No additional code blocks, prose or installation instructions."
+    }
+  ],
+  "response": "```javascript\nconst { expect } = require(\"chai\");\n\ndescribe(\"Token contract\", function () {\n  it(\"adds transfers to the recipient's existing balance\", async function () {\n    const [owner, recipient] = await ethers.getSigners();\n    const token = await ethers.deployContract(\"Token\");\n    await token.waitForDeployment();\n\n    await token.transfer(recipient.address, 10);\n\n    await expect(token.transfer(recipient.address, 7))\n      .to.changeTokenBalances(token, [owner, recipient], [-7, 7]);\n  });\n});\n```",
+  "usage": {
+    "prompt_tokens": 1249,
+    "completion_tokens": 481,
+    "total_tokens": 1730,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 1246,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 358,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "Model": "gpt-6-luna",
+  "Usage": {
+    "input_tokens": 1249,
+    "output_tokens": 481,
+    "total_tokens": 1730,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 358
+  },
+  "Estimated_cost_USD": 0.0003654,
+  "Pricing": {
+    "currency": "USD",
+    "per_million_tokens": {
+      "input": 0.1,
+      "cached_input": 0.01,
+      "output": 0.5
+    },
+    "as_of": "2026-11-05",
+    "tier": "standard"
+  }
+}

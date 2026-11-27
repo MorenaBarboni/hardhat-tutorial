@@ -1,0 +1,50 @@
+{
+  "AOR": {
+    "total": 2,
+    "generated": 1,
+    "valid": 1,
+    "killed": 1
+  },
+  "BOR": {
+    "total": 3,
+    "generated": 0,
+    "valid": 0,
+    "killed": 0
+  },
+  "CCD": {
+    "total": 1,
+    "generated": 0,
+    "valid": 0,
+    "killed": 0
+  },
+  "EED": {
+    "total": 1,
+    "generated": 1,
+    "valid": 1,
+    "killed": 1
+  },
+  "EHD": {
+    "total": 1,
+    "generated": 0,
+    "valid": 0,
+    "killed": 0
+  },
+  "ILR": {
+    "total": 2,
+    "generated": 0,
+    "valid": 0,
+    "killed": 0
+  },
+  "RSD": {
+    "total": 1,
+    "generated": 0,
+    "valid": 0,
+    "killed": 0
+  },
+  "SLR": {
+    "total": 2,
+    "generated": 2,
+    "valid": 2,
+    "killed": 2
+  }
+}

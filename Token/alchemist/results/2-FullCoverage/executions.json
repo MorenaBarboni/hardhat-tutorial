@@ -1,0 +1,282 @@
+[
+  {
+    "Mutant_id": "m970dd13e",
+    "Phase": "Generate-Hypothesis",
+    "Attempt": 1,
+    "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/interactions/m970dd13e-Generate-Hypothesis-1-a70f08.json",
+    "Time": 5.683,
+    "Result": true,
+    "Model": "gpt-6-luna",
+    "Usage": {
+      "input_tokens": 357,
+      "output_tokens": 412,
+      "total_tokens": 769,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 210
+    },
+    "Estimated_cost_USD": 0.0002417,
+    "Pricing": {
+      "currency": "USD",
+      "per_million_tokens": {
+        "input": 0.1,
+        "cached_input": 0.01,
+        "output": 0.5
+      },
+      "as_of": "2026-11-05",
+      "tier": "standard"
+    }
+  },
+  {
+    "Mutant_id": "m970dd13e",
+    "Phase": "Generate-Test",
+    "Attempt": 1,
+    "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/interactions/m970dd13e-Generate-Test-1-a0e3a1.json",
+    "Time": 4.386,
+    "Result": true,
+    "Model": "gpt-6-luna",
+    "Usage": {
+      "input_tokens": 1249,
+      "output_tokens": 481,
+      "total_tokens": 1730,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 358
+    },
+    "Estimated_cost_USD": 0.0003654,
+    "Pricing": {
+      "currency": "USD",
+      "per_million_tokens": {
+        "input": 0.1,
+        "cached_input": 0.01,
+        "output": 0.5
+      },
+      "as_of": "2026-11-05",
+      "tier": "standard"
+    }
+  },
+  {
+    "Mutant_id": "m970dd13e",
+    "Phase": "Pretest",
+    "Attempt": 1,
+    "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/generated_tests/alchemist_Token_m970dd13e_attempt-1_fix-0.js",
+    "Time": 0.903,
+    "Result": true
+  },
+  {
+    "Mutant_id": "m970dd13e",
+    "Phase": "Mutation-Test",
+    "Attempt": 1,
+    "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/test/alchemist_Token_m970dd13e_attempt-1.js",
+    "Time": 1.448,
+    "Result": "killed"
+  },
+  {
+    "Mutant_id": "mf5a194b3",
+    "Phase": "Generate-Hypothesis",
+    "Attempt": 1,
+    "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/interactions/mf5a194b3-Generate-Hypothesis-1-d9e978.json",
+    "Time": 3.896,
+    "Result": true,
+    "Model": "gpt-6-luna",
+    "Usage": {
+      "input_tokens": 366,
+      "output_tokens": 347,
+      "total_tokens": 713,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 122
+    },
+    "Estimated_cost_USD": 0.0002101,
+    "Pricing": {
+      "currency": "USD",
+      "per_million_tokens": {
+        "input": 0.1,
+        "cached_input": 0.01,
+        "output": 0.5
+      },
+      "as_of": "2026-11-05",
+      "tier": "standard"
+    }
+  },
+  {
+    "Mutant_id": "mf5a194b3",
+    "Phase": "Generate-Test",
+    "Attempt": 1,
+    "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/interactions/mf5a194b3-Generate-Test-1-e3183a.json",
+    "Time": 2.456,
+    "Result": true,
+    "Model": "gpt-6-luna",
+    "Usage": {
+      "input_tokens": 1281,
+      "output_tokens": 223,
+      "total_tokens": 1504,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 102
+    },
+    "Estimated_cost_USD": 0.0002396,
+    "Pricing": {
+      "currency": "USD",
+      "per_million_tokens": {
+        "input": 0.1,
+        "cached_input": 0.01,
+        "output": 0.5
+      },
+      "as_of": "2026-11-05",
+      "tier": "standard"
+    }
+  },
+  {
+    "Mutant_id": "mf5a194b3",
+    "Phase": "Pretest",
+    "Attempt": 1,
+    "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/generated_tests/alchemist_Token_mf5a194b3_attempt-1_fix-0.js",
+    "Time": 0.909,
+    "Result": true
+  },
+  {
+    "Mutant_id": "mf5a194b3",
+    "Phase": "Mutation-Test",
+    "Attempt": 1,
+    "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/test/alchemist_Token_mf5a194b3_attempt-1.js",
+    "Time": 1.47,
+    "Result": "killed"
+  },
+  {
+    "Mutant_id": "mfc704741",
+    "Phase": "Generate-Hypothesis",
+    "Attempt": 1,
+    "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/interactions/mfc704741-Generate-Hypothesis-1-840bf8.json",
+    "Time": 1.915,
+    "Result": true,
+    "Model": "gpt-6-luna",
+    "Usage": {
+      "input_tokens": 459,
+      "output_tokens": 152,
+      "total_tokens": 611,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "Estimated_cost_USD": 0.0001219,
+    "Pricing": {
+      "currency": "USD",
+      "per_million_tokens": {
+        "input": 0.1,
+        "cached_input": 0.01,
+        "output": 0.5
+      },
+      "as_of": "2026-11-05",
+      "tier": "standard"
+    }
+  },
+  {
+    "Mutant_id": "mfc704741",
+    "Phase": "Generate-Test",
+    "Attempt": 1,
+    "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/interactions/mfc704741-Generate-Test-1-5f9349.json",
+    "Time": 1.317,
+    "Result": true,
+    "Model": "gpt-6-luna",
+    "Usage": {
+      "input_tokens": 1307,
+      "output_tokens": 73,
+      "total_tokens": 1380,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "Estimated_cost_USD": 0.0001672,
+    "Pricing": {
+      "currency": "USD",
+      "per_million_tokens": {
+        "input": 0.1,
+        "cached_input": 0.01,
+        "output": 0.5
+      },
+      "as_of": "2026-11-05",
+      "tier": "standard"
+    }
+  },
+  {
+    "Mutant_id": "mfc704741",
+    "Phase": "Pretest",
+    "Attempt": 1,
+    "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/generated_tests/alchemist_Token_mfc704741_attempt-1_fix-0.js",
+    "Time": 0.901,
+    "Result": true
+  },
+  {
+    "Mutant_id": "mfc704741",
+    "Phase": "Mutation-Test",
+    "Attempt": 1,
+    "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/test/alchemist_Token_mfc704741_attempt-1.js",
+    "Time": 1.426,
+    "Result": "killed"
+  },
+  {
+    "Mutant_id": "m19b0a333",
+    "Phase": "Generate-Hypothesis",
+    "Attempt": 1,
+    "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/interactions/m19b0a333-Generate-Hypothesis-1-16cb84.json",
+    "Time": 2.168,
+    "Result": true,
+    "Model": "gpt-6-luna",
+    "Usage": {
+      "input_tokens": 459,
+      "output_tokens": 139,
+      "total_tokens": 598,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "Estimated_cost_USD": 0.0001154,
+    "Pricing": {
+      "currency": "USD",
+      "per_million_tokens": {
+        "input": 0.1,
+        "cached_input": 0.01,
+        "output": 0.5
+      },
+      "as_of": "2026-11-05",
+      "tier": "standard"
+    }
+  },
+  {
+    "Mutant_id": "m19b0a333",
+    "Phase": "Generate-Test",
+    "Attempt": 1,
+    "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/interactions/m19b0a333-Generate-Test-1-4b4521.json",
+    "Time": 1.226,
+    "Result": true,
+    "Model": "gpt-6-luna",
+    "Usage": {
+      "input_tokens": 1294,
+      "output_tokens": 79,
+      "total_tokens": 1373,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "Estimated_cost_USD": 0.0001689,
+    "Pricing": {
+      "currency": "USD",
+      "per_million_tokens": {
+        "input": 0.1,
+        "cached_input": 0.01,
+        "output": 0.5
+      },
+      "as_of": "2026-11-05",
+      "tier": "standard"
+    }
+  },
+  {
+    "Mutant_id": "m19b0a333",
+    "Phase": "Pretest",
+    "Attempt": 1,
+    "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/alchemist/results/2026-11-27T15-05-06-389Z-a029d4c6/generated_tests/alchemist_Token_m19b0a333_attempt-1_fix-0.js",
+    "Time": 0.902,
+    "Result": true
+  },
+  {
+    "Mutant_id": "m19b0a333",
+    "Phase": "Mutation-Test",
+    "Attempt": 1,
+    "Artefact": "/home/morena/GitHub/hardhat-tutorial/Token/test/alchemist_Token_m19b0a333_attempt-1.js",
+    "Time": 1.473,
+    "Result": "killed"
+  }
+]
