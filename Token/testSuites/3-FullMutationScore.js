@@ -40,6 +40,18 @@ describe("Token contract", function () {
 
       expect(ownerBalance).to.equal(totalSupply);
     });
+
+    it("Should set the correct token name", async function () {
+      const { token } = await loadFixture(deployTokenFixture);
+
+      expect(await token.name()).to.equal("My Hardhat Token");
+    });
+
+    it("Should set the correct token symbol", async function () {
+      const { token } = await loadFixture(deployTokenFixture);
+
+      expect(await token.symbol()).to.equal("MHT");
+    });
   });
 
   describe("Transactions", function () {

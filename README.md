@@ -9,7 +9,7 @@
 * `./testSuites`: 
     * `Initial.js`: Initial black-box test suite satisfying all project requirements;
     * `FullCoverage.js`: Test suite enhanced using coverage information (it reaches full statement and branch coverage);
-    * `ImprovedMutationScore.js`: Test suite enhanced using some live sumo mutants;   
+    * `FullMutationScore.js`: Test suite enhanced using live sumo mutants (it reaches full mutation score);   
 * `package.json`: Node project metadata;
 * `hardhat-config.js`: HardHat configuration file;
 * `sumo-config.js`: SuMo configuration file;
